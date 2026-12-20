@@ -1,7 +1,7 @@
 namespace distributed_idempotency;
 
 import std;
-import .internal.core;
+import .internal.distributed_idempotency_core;
 
 struct IdemStore {
     cap:     i64    = 4,
@@ -26,7 +26,7 @@ fn idempotency_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn begin_once(st: IdemStore&, key_id: i64, payload_hash: i64, res_val: i64) -> BeginReply {
-    if !core::valid_req(key_id, payload_hash) || st.cap <= 0 || st.cap > 8 {
+    if !distributed_idempotency_core::valid_req(key_id, payload_hash) || st.cap <= 0 || st.cap > 8 {
         return BeginReply { ok: false, rc: 1, replayed: false, result_val: 0 };
     }
     for i in 0..st.len {

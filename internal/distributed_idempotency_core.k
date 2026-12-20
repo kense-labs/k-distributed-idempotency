@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_idempotency_core;
 
 import std;
 
