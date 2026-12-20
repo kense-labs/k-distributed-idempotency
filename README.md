@@ -1,6 +1,6 @@
 # k-distributed-idempotency
 
-K0794 · 幂等键存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0794 · 幂等键存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分布式幂等键存储，新键首次执行记为 NEW，同键同载荷重放返回 REPLAY，同键异载荷检测冲突并拒绝。
 
@@ -11,7 +11,7 @@ K0794 · 幂等键存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_idempotency;`：
 
 ```sh
-k add kense-labs/k-distributed-idempotency --version "^0.1.0"
+k add kense-labs/k-distributed-idempotency --version "^0.1.1"
 k lock
 k audit
 ```
