@@ -30,9 +30,9 @@ fn begin_once(st: IdemStore&, key_id: i64, payload_hash: i64, res_val: i64) -> B
         return BeginReply { ok: false, rc: 1, replayed: false, result_val: 0 };
     }
     for i in 0..st.len {
-        if st.keys[i] == key_id {
+        if st.keys[(i) & 7] == key_id {
             if st.hashes[i] == payload_hash {
-                return BeginReply { ok: true, rc: 0, replayed: true, result_val: st.results[i] };
+                return BeginReply { ok: true, rc: 0, replayed: true, result_val: st.results[(i) & 7] };
             }
             return BeginReply { ok: false, rc: 2, replayed: false, result_val: 0 };
         }
@@ -40,9 +40,9 @@ fn begin_once(st: IdemStore&, key_id: i64, payload_hash: i64, res_val: i64) -> B
     if st.len >= st.cap {
         return BeginReply { ok: false, rc: 3, replayed: false, result_val: 0 };
     }
-    st.keys[st.len] = key_id;
-    st.hashes[st.len] = payload_hash;
-    st.results[st.len] = res_val;
+    st.keys[(st.len) & 7] = key_id;
+    st.hashes[(st.len) & 7] = payload_hash;
+    st.results[(st.len) & 7] = res_val;
     st.len += 1;
     return BeginReply { ok: true, rc: 0, replayed: false, result_val: res_val };
 }
